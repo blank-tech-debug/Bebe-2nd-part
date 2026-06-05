@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate June 9th Quest 🗺️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="quest-wrapper">
+        <div class="quest-timeline">
+            <span class="step active" id="dot-1">1</span>
+            <span class="step-line"></span>
+            <span class="step" id="dot-2">2</span>
+            <span class="step-line"></span>
+            <span class="step" id="dot-3">3</span>
+        </div>
+
+        <div id="phase-1" class="quest-card">
+            <h2>✨ Phase 1: The Vibe Check ✨</h2>
+            <p class="story-text">Welcome, My baby! Before we unlock the secret thing, dapat mapasa mo yung mga very critical questions...</p>
+            <div class="question-box">
+                <p class="quiz-question">Sino yung pinaka-swerte na tao in this relationship to have the absolute prettiest, hottest girlfriend alive?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="wrongQuizAnswer(this)">Ikaw?</button>
+                    <button class="quiz-btn accurate" onclick="nextPhase(2)">Ako syempre(Your Boyfriend) 🙋‍♂️</button>
+                    <button class="quiz-btn" onclick="wrongQuizAnswer(this)">It's a tie</button>
+                </div>
+                <p id="quiz-feedback" class="feedback-text"></p>
+            </div>
+        </div>
+
+        <div id="phase-2" class="quest-card hidden">
+            <h2>🎒 Level 2: Mga gamit na kailangan🎒</h2>
+            <p class="story-text">VERY GOOD BABY! You passed. Ngayon, kailangan natin ayusin yung mga kailangan mo for something we need to do.</p>
+            <p class="sub-instruction">Tap all 4 significant items sa baba na ilalagay natin sa iyong bag:</p>
+            
+            <div class="inventory-grid">
+                <div class="inv-item" onclick="togglePack(this)">
+                    <span class="inv-icon">👗</span>
+                    <span class="inv-name">Cute Outfit(everything you wear is cute baby)</span>
+                </div>
+                <div class="inv-item" onclick="togglePack(this)">
+                    <span class="inv-icon">🍟</span>
+                    <span class="inv-name">Food (of course)</span>
+                </div>
+                <div class="inv-item" onclick="togglePack(this)">
+                    <span class="inv-icon">❤️</span>
+                    <span class="inv-name">Your beautiful, perfect smile</span>
+                </div>
+                <div class="inv-item" onclick="togglePack(this)">
+                    <span class="inv-icon">🔋</span>
+                    <span class="inv-name">100% Energy</span>
+                </div>
+            </div>
+
+            <button id="pack-continue-btn" class="action-btn locked" disabled onclick="nextPhase(3)">
+                Items na nalagay (0/4) 🔒
+            </button>
+        </div>
+
+        <div id="phase-3" class="quest-card hidden">
+            <h2>UNLOCKED 👑</h2>
+            <p class="story-text">Nalagay mo na yung mga kailangan, you looks absolutely beautiful my love. Isa na lang natitira baby...</p>
+            
+            <div class="final-question-box">
+                <p class="final-prompt">Pwede mo ba ako samahan sa isang unforgettable day on Tuesday, June 9th?</p>
+                
+                <div class="final-actions">
+                    <button id="grand-yes" class="confirm-btn" onclick="showVictory()">YES, ABSOLUTELY! 💖</button>
+                    <button id="grand-no" class="reject-btn" onmouseover="transformNoButton()" onclick="transformNoButton()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="phase-victory" class="quest-card hidden victory-theme">
+            <div class="victory-banner">🎉 HEHEHE COMPLETE 🎉</div>
+            <h1>It's a Date! 🥰🗓️</h1>
+            <p class="victory-text">Locked in na po na lalabas tayo ng June 9th or magsta-stay po sa inyo. Pinindot niyo na po, dala ko po ang gift ko po sa inyo, at gustong gusto na po kita makita, I MISS YOUU!</p>
+            <div class="countdown-badge">4 days LEFT ⏳</div>
+        </div>
+    </div>
+
+    <script>
+        let packedCount = 0;
+
+        function wrongQuizAnswer(element) {
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.style.color = '#ef4444';
+            feedback.innerHTML = "❌ Maling sagot bebe. Yung gitang option bebe baka yun yun, feeling ko kasi at base sa kalangitan yun yung tamang sagot.";
+            element.style.transform = "translateX(-10px)";
+            setTimeout(() => element.style.transform = "translateX(0)", 200);
+        }
+
+        function nextPhase(phaseNumber) {
+            // Hide current active cards
+            document.getElementById('phase-1').classList.add('hidden');
+            document.getElementById('phase-2').classList.add('hidden');
+            document.getElementById('phase-3').classList.add('hidden');
+
+            // Show selected card
+            document.getElementById(`phase-${phaseNumber}`).classList.remove('hidden');
+
+            // Update step navigation dots
+            document.getElementById(`dot-${phaseNumber}`).classList.add('active');
+        }
+
+        function togglePack(element) {
+            if (!element.classList.contains('packed')) {
+                element.classList.add('packed');
+                packedCount++;
+            } else {
+                element.classList.remove('packed');
+                packedCount--;
+            }
+
+            const btn = document.getElementById('pack-continue-btn');
+            btn.innerHTML = `Continue Journey (${packedCount}/4) ${packedCount === 4 ? '🔓' : '🔒'}`;
+            
+            if (packedCount === 4) {
+                btn.removeAttribute('disabled');
+                btn.classList.remove('locked');
+                btn.classList.add('ready');
+            } else {
+                btn.setAttribute('disabled', 'true');
+                btn.classList.remove('ready');
+                btn.classList.add('locked');
+            }
+        }
+
+        function transformNoButton() {
+            const noBtn = document.getElementById('grand-no');
+            // Playful conversion: if she hovers or clicks No, it literally breaks and turns into a second Yes button!
+            noBtn.innerHTML = "YES! 😂";
+            noBtn.className = "confirm-btn";
+            noBtn.style.backgroundColor = "#3b82f6"; // Changes to a secondary beautiful blue yes button
+            noBtn.onclick = showVictory;
+            noBtn.onmouseover = null;
+        }
+
+        function showVictory() {
+            document.getElementById('phase-3').classList.add('hidden');
+            document.getElementById('phase-victory').classList.remove('hidden');
+            
+            // Highlight all steps on top timeline
+            document.getElementById('dot-1').classList.add('active');
+            document.getElementById('dot-2').classList.add('active');
+            document.getElementById('dot-3').classList.add('active');
+        }
+    </script>
+</body>
+</html>
